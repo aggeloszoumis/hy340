@@ -1,0 +1,143 @@
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist2 -> empty
+idlist2 -> ID idlist2
+idlist2 -> ID idlist2
+idlist -> ID idlist2
+lvalue -> local ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> false
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr > expr
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> break;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+ifstmt -> if(expr) stmt
+stmt -> ifstmt
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr - expr
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+whilestmt -> while(expr) stmt
+stmt -> whilestmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			assign				x			5						
+2:			assign				_t0			5						
+3:			funcstart			foo									
+4:			assign				bar			"whatever"						
+5:			assign				_t1			"whatever"						
+6:			assign				x			30						
+7:			assign				_t2			30						
+8:			assign				y			'false'						
+9:			assign				_t3			'false'						
+10:			if_greater						x			0			12
+11:			jump													19
+12:			if_eq							y			'true'			14
+13:			jump													15
+14:			jump													19
+15:			sub				_t6			x			10			
+16:			assign				x			_t6						
+17:			assign				_t7			_t6						
+18:			jump													10
+19:			funcend				foo									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 1) (scope 0)
+"foo" [user function] (line 3) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 1) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"a" [formal argument] (line 3) (scope 1)
+"b" [formal argument] (line 3) (scope 1)
+"c" [formal argument] (line 3) (scope 1)
+"_t2" [local variable] (line 7) (scope 1)
+"_t3" [local variable] (line 8) (scope 1)
+"_t4" [local variable] (line 9) (scope 1)
+"y" [local variable] (line 8) (scope 1)
+
+----------      Scope #2      ----------
+"_t1" [local variable] (line 5) (scope 2)
+"_t5" [local variable] (line 10) (scope 2)
+"_t6" [local variable] (line 13) (scope 2)
+"_t7" [local variable] (line 13) (scope 2)
+"bar" [local variable] (line 5) (scope 2)

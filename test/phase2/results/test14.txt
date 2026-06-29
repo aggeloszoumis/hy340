@@ -1,0 +1,140 @@
+Error: Variable 'x' is not accessible in the current scope.
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist -> empty
+idlist -> empty
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+idlist -> empty
+lvalue -> ID
+elist -> empty
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> ID
+elist -> empty
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> local ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+elist -> empty
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			assign				x			123						
+2:			assign				_t0			123						
+3:			funcstart			a1									
+4:			funcstart			b1									
+5:			assign				x			9						
+6:			assign				_t1			9						
+7:			funcend				b1									
+8:			funcstart			c1									
+9:			call							a						
+10:			getretval			_t2									
+11:			call							b1						
+12:			getretval			_t3									
+13:			assign				a1			3						
+14:			assign				_t4			3						
+15:			call							a1						
+16:			getretval			_t5									
+17:			funcend				c1									
+18:			funcend				a1									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+
+----------      Scope #2      ----------
+"_t0" [local variable] (line 3) (scope 2)
+"a1" [user function] (line 4) (scope 2)
+"x" [local variable] (line 3) (scope 2)
+
+----------      Scope #3      ----------
+"b1" [user function] (line 5) (scope 3)
+"c1" [user function] (line 8) (scope 3)
+
+----------      Scope #4      ----------
+"a" [local variable] (line 9) (scope 4)
+"_t1" [local variable] (line 6) (scope 4)
+"_t2" [local variable] (line 9) (scope 4)
+"_t3" [local variable] (line 10) (scope 4)
+"_t4" [local variable] (line 11) (scope 4)
+"_t5" [local variable] (line 12) (scope 4)
+"a1" [local variable] (line 11) (scope 4)
+"x" [local variable] (line 6) (scope 4)

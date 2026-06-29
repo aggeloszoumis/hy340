@@ -1,0 +1,105 @@
+Error: Redeclaration of 'f' as function.
+Error: Redeclaration of 'x' as function.
+Error: Collision with library function 'sin'.
+idlist -> empty
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+elist2 -> empty
+elist2 -> , expr elist2
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			funcstart			f									
+2:			funcstart			f									
+3:			funcend				f									
+4:			funcstart			f									
+5:			funcend				f									
+6:			funcend				f									
+7:			assign				x			1						
+8:			assign				_t0			1						
+9:			funcstart			x									
+10:			funcend				x									
+11:			funcstart			sin									
+12:			funcend				sin									
+13:			param							2						
+14:			param							1						
+15:			call							y						
+16:			getretval			_t1									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 5) (scope 0)
+"_t1" [global variable] (line 8) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"f" [user function] (line 1) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 5) (scope 0)
+"y" [global variable] (line 8) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"f" [user function] (line 2) (scope 1)

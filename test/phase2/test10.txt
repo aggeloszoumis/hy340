@@ -1,0 +1,4 @@
+x = 10; 
+function x() {} // Error
+function f() {} 
+f = 10; // Error

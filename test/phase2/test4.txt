@@ -1,0 +1,8 @@
+function func(a, b) {
+    local accessible = 5;
+    {
+        inaccessible = accessible;
+        function enclosed(param) { return param * inaccessible; }; //error
+        bad = a*b;
+    }
+}

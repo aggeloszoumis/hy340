@@ -1,0 +1,6 @@
+function f(y) {
+    function g(x) { 
+        return x * y; // Error
+    }
+    return g(10);
+}

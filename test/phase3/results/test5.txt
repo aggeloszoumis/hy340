@@ -1,0 +1,263 @@
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+member -> lvalue.ID
+lvalue -> member
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+member -> lvalue.ID
+lvalue -> member
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+member -> lvalue.ID
+lvalue -> member
+const -> string
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+member -> lvalue.ID
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+member -> lvalue.ID
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+elist -> empty
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+lvalue -> ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+expr -> assignexpr
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			tablesetelem			a			3			3			
+2:			assign				_t0			3						
+3:			tablegetelem			_t1			a			3			
+4:			tablegetelem			_t2			a			3			
+5:			tablesetelem			_t1			4			_t2			
+6:			assign				_t3			_t2						
+7:			tablegetelem			_t4			a			3			
+8:			tablegetelem			_t5			_t4			4			
+9:			tablegetelem			_t6			_t5			4			
+10:			tablegetelem			_t7			_t6			4			
+11:			tablesetelem			a			"r"			_t7			
+12:			assign				_t8			_t7						
+13:			tablegetelem			_t9			a			"r"			
+14:			tablesetelem			a			"r"			_t9			
+15:			assign				_t10			_t9						
+16:			tablegetelem			_t11			a			"r"			
+17:			tablegetelem			_t12			a			"r"			
+18:			tablegetelem			_t13			_t12			"q"			
+19:			tablesetelem			_t11			"q"			_t13			
+20:			assign				_t14			_t13						
+21:			tablegetelem			_t15			a			"r"			
+22:			tablegetelem			_t16			_t15			"q"			
+23:			tablegetelem			_t17			_t16			"r"			
+24:			tablegetelem			_t18			_t17			"s"			
+25:			tablesetelem			_t18			3			12			
+26:			assign				_t19			12						
+27:			tablegetelem			_t20			a			"3"			
+28:			tablegetelem			_t21			_t20			"q"			
+29:			tablegetelem			_t22			_t21			4			
+30:			call							_t22						
+31:			getretval			_t23									
+32:			tablesetelem			a			"r"			5			
+33:			assign				_t24			5						
+34:			tablesetelem			a			1			_t24			
+35:			assign				_t25			_t24						
+36:			tablesetelem			a			"x"			_t25			
+37:			assign				_t26			_t25						
+
+----------      Scope #0      ----------
+"a" [global variable] (line 1) (scope 0)
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 1) (scope 0)
+"_t1" [global variable] (line 2) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 2) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"_t3" [global variable] (line 2) (scope 0)
+"_t4" [global variable] (line 3) (scope 0)
+"_t5" [global variable] (line 3) (scope 0)
+"_t6" [global variable] (line 3) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"_t7" [global variable] (line 3) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"_t8" [global variable] (line 3) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"_t9" [global variable] (line 4) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"_t10" [global variable] (line 4) (scope 0)
+"_t11" [global variable] (line 5) (scope 0)
+"_t20" [global variable] (line 7) (scope 0)
+"_t12" [global variable] (line 5) (scope 0)
+"_t21" [global variable] (line 7) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"_t13" [global variable] (line 5) (scope 0)
+"_t22" [global variable] (line 7) (scope 0)
+"_t14" [global variable] (line 5) (scope 0)
+"_t23" [global variable] (line 7) (scope 0)
+"_t15" [global variable] (line 6) (scope 0)
+"_t24" [global variable] (line 8) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+"_t16" [global variable] (line 6) (scope 0)
+"_t25" [global variable] (line 8) (scope 0)
+"_t17" [global variable] (line 6) (scope 0)
+"_t26" [global variable] (line 8) (scope 0)
+"_t18" [global variable] (line 6) (scope 0)
+"_t19" [global variable] (line 6) (scope 0)

@@ -1,0 +1,64 @@
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr < expr
+expr -> expr || expr
+lvalue -> ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+ifstmt -> if(expr) stmt
+stmt -> ifstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			if_eq							x			'true'			5
+2:			jump													3
+3:			if_less							y			6			5
+4:			jump													8
+5:			param							"idk"						
+6:			call							print						
+7:			getretval			_t3									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 2) (scope 0)
+"_t1" [global variable] (line 2) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 2) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"_t3" [global variable] (line 2) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 2) (scope 0)
+"y" [global variable] (line 2) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)

@@ -1,0 +1,82 @@
+Error: Variable 'x' is not accessible in the current scope.
+idlist -> empty
+lvalue -> local ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist -> empty
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+elist -> empty
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+returnstmt -> return;
+stmt -> returnstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			funcstart			x									
+2:			assign				x			10						
+3:			assign				_t0			10						
+4:			funcstart			g									
+5:			assign				x			5						
+6:			assign				_t1			5						
+7:			call							x						
+8:			getretval			_t2									
+9:			ret				_t2						
+10:			funcend				g									
+11:			funcend				x									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [user function] (line 1) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"_t0" [local variable] (line 2) (scope 1)
+"g" [user function] (line 3) (scope 1)
+"x" [local variable] (line 2) (scope 1)
+
+----------      Scope #2      ----------
+"_t1" [local variable] (line 4) (scope 2)
+"_t2" [local variable] (line 5) (scope 2)
+"x" [local variable] (line 4) (scope 2)

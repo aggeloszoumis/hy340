@@ -1,0 +1,49 @@
+340200501
+
+[00]	not
+
+[00]	2.000000
+[01]	3.000000
+[02]	10.000000
+[03]	7.000000
+[04]	33.000000
+
+
+
+0     jump_v          nil_a (1)            global_a (0)         global_a (0)         (line 1)
+1     jeq_v           nil_a (3)            global_a (1)         number_a (0)         (line 2)
+2     jump_v          nil_a (7)            global_a (0)         global_a (0)         (line 2)
+3     jeq_v           nil_a (5)            global_a (3)         bool_a (1)           (line 2)
+4     jump_v          nil_a (7)            global_a (0)         global_a (0)         (line 2)
+5     assign_v        global_a (5)         bool_a (1)           global_a (0)         (line 2)
+6     jump_v          nil_a (8)            global_a (0)         global_a (0)         (line 2)
+7     assign_v        global_a (5)         bool_a (0)           global_a (0)         (line 2)
+8     assign_v        global_a (0)         global_a (5)         global_a (0)         (line 2)
+9     assign_v        global_a (6)         global_a (5)         global_a (0)         (line 2)
+10    jgt_v           nil_a (14)           number_a (1)         number_a (2)         (line 4)
+11    jump_v          nil_a (12)           global_a (0)         global_a (0)         (line 4)
+12    jle_v           nil_a (14)           number_a (3)         number_a (4)         (line 4)
+13    jump_v          nil_a (16)           global_a (0)         global_a (0)         (line 4)
+14    assign_v        global_a (10)        bool_a (1)           global_a (0)         (line 4)
+15    jump_v          nil_a (17)           global_a (0)         global_a (0)         (line 4)
+16    assign_v        global_a (10)        bool_a (0)           global_a (0)         (line 4)
+17    assign_v        global_a (7)         global_a (10)        global_a (0)         (line 4)
+18    assign_v        global_a (11)        global_a (10)        global_a (0)         (line 4)
+19    jeq_v           nil_a (28)           global_a (7)         bool_a (1)           (line 6)
+20    jump_v          nil_a (21)           global_a (0)         global_a (0)         (line 6)
+21    jeq_v           nil_a (25)           string_a (0)         bool_a (1)           (line 6)
+22    jump_v          nil_a (23)           global_a (0)         global_a (0)         (line 6)
+23    assign_v        global_a (15)        bool_a (1)           global_a (0)         (line 6)
+24    jump_v          nil_a (26)           global_a (0)         global_a (0)         (line 6)
+25    assign_v        global_a (15)        bool_a (0)           global_a (0)         (line 6)
+26    jeq_v           nil_a (28)           global_a (15)        string_a (0)         (line 6)
+27    jump_v          nil_a (30)           global_a (0)         global_a (0)         (line 6)
+28    assign_v        global_a (17)        bool_a (1)           global_a (0)         (line 6)
+29    jump_v          nil_a (31)           global_a (0)         global_a (0)         (line 6)
+30    assign_v        global_a (17)        bool_a (0)           global_a (0)         (line 6)
+31    assign_v        global_a (12)        global_a (17)        global_a (0)         (line 6)
+32    assign_v        global_a (18)        global_a (17)        global_a (0)         (line 6)
+33    jeq_v           nil_a (35)           global_a (12)        bool_a (1)           (line 8)
+34    jump_v          nil_a (37)           global_a (0)         global_a (0)         (line 8)
+35    assign_v        global_a (12)        nil_a (0)            global_a (0)         (line 9)
+36    assign_v        global_a (20)        nil_a (0)            global_a (0)         (line 9)

@@ -1,0 +1,11 @@
+# Build output
+build/
+
+# Editor backups
+*.bak
+*.orig
+
+# OS files
+.DS_Store
+
+test/results/*.txt

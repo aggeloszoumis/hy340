@@ -1,0 +1,148 @@
+Error: Variable 'x' is not accessible in the current scope.
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist -> empty
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+const -> true
+primary -> const
+term -> primary
+expr -> term
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+ifstmt -> if(expr) stmt
+stmt -> ifstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			assign				x			1						
+2:			assign				_t0			1						
+3:			funcstart			$0									
+4:			assign				x			2						
+5:			assign				_t1			2						
+6:			funcend				$0									
+7:			assign				y			3						
+8:			assign				_t2			3						
+9:			assign				y			4						
+10:			assign				_t3			4						
+11:			assign				z			5						
+12:			assign				_t4			5						
+13:			jump													14
+14:			assign				z			6						
+15:			assign				_t6			6						
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"_t0" [local variable] (line 2) (scope 1)
+"$0" [user function] (line 3) (scope 1)
+"x" [local variable] (line 2) (scope 1)
+
+----------      Scope #2      ----------
+"_t1" [local variable] (line 4) (scope 2)
+"_t2" [local variable] (line 10) (scope 2)
+"x" [local variable] (line 4) (scope 2)
+"y" [local variable] (line 10) (scope 2)
+
+----------      Scope #3      ----------
+"_t3" [local variable] (line 12) (scope 3)
+"_t4" [local variable] (line 20) (scope 3)
+"_t5" [local variable] (line 21) (scope 3)
+"z" [local variable] (line 20) (scope 3)
+
+----------      Scope #4      ----------
+"_t6" [local variable] (line 22) (scope 4)

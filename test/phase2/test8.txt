@@ -1,0 +1,5 @@
+function f(x, y, z) {}
+
+function g(x, y, x) {} //error
+
+function h(x, cos) {} //error

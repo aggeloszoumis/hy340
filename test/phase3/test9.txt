@@ -1,0 +1,10 @@
+
+a = (b == 2) and c;
+
+d = (3 > 10) or (7 <= 33);
+
+e = d or not "not" == "not";
+
+if (e) {
+    e = nil;
+}

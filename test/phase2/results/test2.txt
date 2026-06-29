@@ -1,0 +1,190 @@
+Error: Collision with library function 'print'.
+Error: Redeclaration of 'hello' as function.
+Error: Global 'x' not found.
+Error: Collision with library function 'cos'.
+Error: Redeclaration of 'foo' as function.
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+elist -> empty
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist2 -> empty
+idlist -> ID idlist2
+lvalue -> local ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr + expr
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> local ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> local ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist -> empty
+lvalue -> ID
+lvalue -> ::ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ::ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr + expr
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			param							a						
+2:			call							read						
+3:			getretval			_t0									
+4:			call							input						
+5:			getretval			_t1									
+6:			assign				a			_t1						
+7:			assign				_t2			_t1						
+8:			funcstart			foo									
+9:			assign				nil			"hello"						
+10:			assign				_t3			"hello"						
+11:			add				_t4			x			y			
+12:			param							_t4						
+13:			call							print						
+14:			getretval			_t5									
+15:			assign				hello			a						
+16:			assign				_t6			a						
+17:			assign				hello			35						
+18:			assign				_t7			35						
+19:			funcstart			hello									
+20:			add				_t8			a			nil			
+21:			param							_t8						
+22:			call							print						
+23:			getretval			_t9									
+24:			funcend				hello									
+25:			funcstart			cos									
+26:			funcend				cos									
+27:			funcend				foo									
+28:			funcstart			foo									
+29:			funcend				foo									
+
+----------      Scope #0      ----------
+"a" [global variable] (line 1) (scope 0)
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 1) (scope 0)
+"_t1" [global variable] (line 2) (scope 0)
+"foo" [user function] (line 4) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 2) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+"read" [global variable] (line 1) (scope 0)
+
+----------      Scope #1      ----------
+"_t3" [local variable] (line 5) (scope 1)
+"_t4" [local variable] (line 6) (scope 1)
+"_t5" [local variable] (line 6) (scope 1)
+"_t6" [local variable] (line 7) (scope 1)
+"_t7" [local variable] (line 8) (scope 1)
+"hello" [local variable] (line 7) (scope 1)
+"x" [formal argument] (line 4) (scope 1)
+"y" [local variable] (line 6) (scope 1)
+
+----------      Scope #2      ----------
+"_t8" [local variable] (line 10) (scope 2)
+"_t9" [local variable] (line 10) (scope 2)

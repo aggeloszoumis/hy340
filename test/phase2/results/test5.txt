@@ -1,0 +1,115 @@
+Error: Global 'y' not found.
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> ID
+lvalue -> ::ID
+primary -> lvalue
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> ID
+lvalue -> ::ID
+primary -> lvalue
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+idlist -> empty
+lvalue -> ::ID
+primary -> lvalue
+term -> primary
+expr -> term
+returnstmt -> return;
+stmt -> returnstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+lvalue -> ID
+lvalue -> ::ID
+elist -> empty
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			param							x						
+2:			call							print						
+3:			getretval			_t0									
+4:			param							nil						
+5:			call							print						
+6:			getretval			_t1									
+7:			funcstart			f									
+8:			ret				x						
+9:			funcend				f									
+10:			call							f						
+11:			getretval			_t2									
+12:			param							_t2						
+13:			call							print						
+14:			getretval			_t3									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 2) (scope 0)
+"_t1" [global variable] (line 3) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"f" [user function] (line 4) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 1) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"_t2" [local variable] (line 5) (scope 1)
+"_t3" [local variable] (line 5) (scope 1)

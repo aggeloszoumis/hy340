@@ -1,0 +1,15 @@
+x = 5;
+
+function foo(a, b, c) {
+    {
+        local bar = "whatever";
+    }
+    x = 30;
+    y = false;
+    while (x > 0) {
+        if (y) {
+            break;
+        }
+        x = x - 10;
+    }
+}

@@ -1,0 +1,176 @@
+Line 3: Error: Return statement outside of function
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+returnstmt -> return;
+stmt -> returnstmt
+idlist -> empty
+idlist2 -> empty
+idlist -> ID idlist2
+lvalue -> local ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr + expr
+returnstmt -> return;
+stmt -> returnstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+lvalue -> local ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+lvalue -> ::ID
+primary -> lvalue
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+methodcall -> ..ID(elist)
+callsuffix -> methodcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+lvalue -> ID
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function(idlist) block
+primary -> (funcdef)
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			assign				x			2						
+2:			assign				_t0			2						
+3:			ret										
+4:			funcstart			foo									
+5:			funcstart			foo									
+6:			assign				foo			2						
+7:			assign				_t1			2						
+8:			add				_t2			bar			foo			
+9:			ret				_t2						
+10:			funcend				foo									
+11:			tablecreate			_t3									
+12:			tablesetelem			_t3			foo			foo			
+13:			tablecreate			_t4									
+14:			tablesetelem			_t4			foo			_t3			
+15:			assign				foo			_t4						
+16:			assign				_t5			_t4						
+17:			tablegetelem			_t6			foo			"foo"			
+18:			tablegetelem			_t7			_t6			"foo"			
+19:			param							foo						
+20:			param							_t6						
+21:			call							_t7						
+22:			getretval			_t8									
+23:			funcstart			$0									
+24:			funcend				$0									
+25:			assign				x			$0						
+26:			assign				_t9			$0						
+27:			funcend				foo									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 1) (scope 0)
+"foo" [user function] (line 5) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 1) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"foo" [user function] (line 6) (scope 1)
+"_t9" [local variable] (line 14) (scope 1)
+"$0" [user function] (line 14) (scope 1)
+
+----------      Scope #2      ----------
+"foo" [local variable] (line 7) (scope 2)
+"_t1" [local variable] (line 7) (scope 2)
+"foo" [local variable] (line 11) (scope 2)
+"_t2" [local variable] (line Error: attempted to add skip jump to empty function stack.
+8) (scope 2)
+"_t3" [local variable] (line 11) (scope 2)
+"_t4" [local variable] (line 11) (scope 2)
+"_t5" [local variable] (line 11) (scope 2)
+"_t6" [local variable] (line 12) (scope 2)
+"_t7" [local variable] (line 12) (scope 2)
+"_t8" [local variable] (line 12) (scope 2)
+"bar" [formal argument] (line 6) (scope 2)

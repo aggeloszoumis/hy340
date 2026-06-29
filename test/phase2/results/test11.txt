@@ -1,0 +1,77 @@
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr > expr
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr < expr
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+ifstmt -> if(expr) stmt else stmt
+stmt -> ifstmt
+ifstmt -> if(expr) stmt
+stmt -> ifstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			if_greater						x			0			3
+2:			jump													10
+3:			if_less							x			10			5
+4:			jump													8
+5:			assign				x			1						
+6:			assign				_t2			1						
+7:			jump													10
+8:			assign				x			0						
+9:			assign				_t3			0						
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 2) (scope 0)
+"_t1" [global variable] (line 3) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 4) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"_t3" [global variable] (line 6) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 1) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)

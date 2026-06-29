@@ -1,0 +1,33 @@
+k = 4;
+l = 3.14;
+d = k + l - (k * l) / (k % l + 1);
+idk = [
+    {"val1" : 6},
+    {3 : "wat"}
+];
+
+function test(a, b, c) {
+    local x = true;
+
+    while (x) {
+        if (d == 10) {
+            x = false;
+            continue;
+        } else {
+            break;
+        }
+        d++;
+    }
+
+    for (i = 0; i < d; i++) {
+        --d;
+    }
+
+    local temp = [{"method" : (function(what) {
+            ::idk[0].val1 = what.val;
+        })}
+    ];
+
+    temp.val = 2;
+    temp..method();
+}

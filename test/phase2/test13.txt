@@ -1,0 +1,7 @@
+function x(){
+       local x=10;
+       function g(){
+               x=5;            //Error
+               return x();
+       }
+}

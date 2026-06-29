@@ -1,0 +1,14 @@
+x = y = 1;
+{
+    x = 2;
+    a = 3;
+    function f(z) {
+        x = 4;
+        a = 5; //error
+        y = 6;
+        {
+            z = 7;
+            function g() { return z; } //error
+        }
+    }
+}

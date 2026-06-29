@@ -1,0 +1,164 @@
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr == expr
+term -> (expr)
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr && expr
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr > expr
+term -> (expr)
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr <= expr
+term -> (expr)
+expr -> term
+expr -> expr || expr
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> string
+primary -> const
+term -> primary
+expr -> term
+term -> !expr
+expr -> term
+const -> string
+primary -> const
+term -> primary
+expr -> term
+expr -> expr == expr
+expr -> expr || expr
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+const -> nil
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+ifstmt -> if(expr) stmt
+stmt -> ifstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			if_eq							b			2			3
+2:			jump													7
+3:			if_eq							c			'true'			5
+4:			jump													7
+5:			assign				_t2			'true'						
+6:			jump													8
+7:			assign				_t2			'false'						
+8:			assign				a			_t2						
+9:			assign				_t3			_t2						
+10:			if_greater						3			10			14
+11:			jump													12
+12:			if_lesseq						7			33			14
+13:			jump													16
+14:			assign				_t6			'true'						
+15:			jump													17
+16:			assign				_t6			'false'						
+17:			assign				d			_t6						
+18:			assign				_t7			_t6						
+19:			if_eq							d			'true'			28
+20:			jump													21
+21:			if_eq							"not"			'true'			25
+22:			jump													23
+23:			assign				_t10			'true'						
+24:			jump													26
+25:			assign				_t10			'false'						
+26:			if_eq							_t10			"not"			28
+27:			jump													30
+28:			assign				_t12			'true'						
+29:			jump													31
+30:			assign				_t12			'false'						
+31:			assign				e			_t12						
+32:			assign				_t13			_t12						
+33:			if_eq							e			'true'			35
+34:			jump													37
+35:			assign				e			nil						
+36:			assign				_t15			nil						
+
+----------      Scope #0      ----------
+"a" [global variable] (line 2) (scope 0)
+"b" [global variable] (line 2) (scope 0)
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 2) (scope 0)
+"c" [global variable] (line 2) (scope 0)
+"_t1" [global variable] (line 2) (scope 0)
+"d" [global variable] (line 4) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 2) (scope 0)
+"e" [global variable] (line 6) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"_t3" [global variable] (line 2) (scope 0)
+"_t4" [global variable] (line 4) (scope 0)
+"_t5" [global variable] (line 4) (scope 0)
+"_t6" [global variable] (line 4) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"_t7" [global variable] (line 4) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"_t8" [global variable] (line 6) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"_t9" [global variable] (line 6) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"_t10" [global variable] (line 6) (scope 0)
+"_t11" [global variable] (line 6) (scope 0)
+"_t12" [global variable] (line 6) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"_t13" [global variable] (line 6) (scope 0)
+"_t14" [global variable] (line 8) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"_t15" [local variable] (line 9) (scope 1)

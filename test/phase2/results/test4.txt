@@ -1,0 +1,116 @@
+Error: Variable 'inaccessible' is not accessible in the current scope.
+idlist2 -> empty
+idlist2 -> ID idlist2
+idlist -> ID idlist2
+lvalue -> local ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist2 -> empty
+idlist -> ID idlist2
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr * expr
+returnstmt -> return;
+stmt -> returnstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt -> ;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr * expr
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			funcstart			func									
+2:			assign				accessible			5						
+3:			assign				_t0			5						
+4:			assign				inaccessible			accessible						
+5:			assign				_t1			accessible						
+6:			funcstart			enclosed									
+7:			mul				_t2			param			inaccessible			
+8:			ret				_t2						
+9:			funcend				enclosed									
+10:			mul				_t3			a			b			
+11:			assign				bad			_t3						
+12:			assign				_t4			_t3						
+13:			funcend				func									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"func" [user function] (line 1) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"a" [formal argument] (line 1) (scope 1)
+"b" [formal argument] (line 1) (scope 1)
+"_t0" [local variable] (line 2) (scope 1)
+"accessible" [local variable] (line 2) (scope 1)
+
+----------      Scope #2      ----------
+"_t1" [local variable] (line 4) (scope 2)
+"inaccessible" [local variable] (line 4) (scope 2)
+"_t3" [local variable] (line 6) (scope 2)
+"bad" [local variable] (line 6) (scope 2)
+"_t4" [local variable] (line 6) (scope 2)
+"enclosed" [user function] (line 5) (scope 2)
+
+----------      Scope #3      ----------
+"inaccessible" [local variable] (line 5) (scope 3)
+"_t2" [local variable] (line 5) (scope 3)
+"param" [formal argument] (line 5) (scope 3)

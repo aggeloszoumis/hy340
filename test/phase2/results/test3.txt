@@ -1,0 +1,93 @@
+Error: Collision with library function 'print'.
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function(idlist) block
+stmt -> funcdef
+lvalue -> local ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> local ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> local ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> local ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> expr;
+lvalue -> local ID
+primary -> lvalue
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+idlist2 -> empty
+idlist2 -> ID idlist2
+idlist -> ID idlist2
+lvalue -> local ID
+lvalue -> local ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			funcstart			$0									
+2:			funcend				$0									
+3:			funcstart			g									
+4:			assign				a			b						
+5:			assign				_t0			b						
+6:			funcend				g									
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"f" [local variable] (line 2) (scope 0)
+"g" [user function] (line 9) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"$0" [user function] (line 1) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [local variable] (line 4) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"a" [formal argument] (line 9) (scope 1)
+"b" [formal argument] (line 9) (scope 1)
+"_t0" [local variable] (line 9) (scope 1)
+"f" [local variable] (line 6) (scope 1)

@@ -1,0 +1,62 @@
+Error: Redeclaration of 'x' as function.
+Error: Cannot assign to function 'f'.
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+idlist -> empty
+stmt2 -> empty
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+stmt -> funcdef
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			assign				x			10						
+2:			assign				_t0			10						
+3:			funcstart			x									
+4:			funcend				x									
+5:			funcstart			f									
+6:			funcend				f									
+7:			assign				f			10						
+8:			assign				_t1			10						
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 1) (scope 0)
+"_t1" [global variable] (line 4) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"f" [user function] (line 3) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 1) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)

@@ -1,0 +1,341 @@
+elist -> empty
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+stmt -> expr;
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+elist2 -> empty
+elist2 -> , expr elist2
+elist2 -> , expr elist2
+elist -> expr elist2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+stmt -> expr;
+const -> false
+primary -> const
+term -> primary
+expr -> term
+const -> true
+primary -> const
+term -> primary
+expr -> term
+elist -> empty
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> string
+primary -> const
+term -> primary
+expr -> term
+const -> string
+primary -> const
+term -> primary
+expr -> term
+elist2 -> empty
+elist2 -> , expr elist2
+elist -> expr elist2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+elist -> empty
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+elist2 -> empty
+elist2 -> , expr elist2
+elist2 -> , expr elist2
+elist2 -> , expr elist2
+elist2 -> , expr elist2
+elist2 -> , expr elist2
+elist -> expr elist2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+stmt -> expr;
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+const -> string
+primary -> const
+term -> primary
+expr -> term
+idlist -> empty
+elist -> empty
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function(idlist) block
+primary -> (funcdef)
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+const -> string
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+elist2 -> empty
+elist2 -> , expr elist2
+elist2 -> , expr elist2
+elist -> expr elist2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+const -> string
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+const -> string
+primary -> const
+term -> primary
+expr -> term
+const -> false
+primary -> const
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+const -> int
+primary -> const
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed2 -> indexedelem indexed2
+indexed2 -> indexedelem indexed2
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed2 -> indexedelem indexed2
+indexed2 -> indexedelem indexed2
+indexed2 -> indexedelem indexed2
+indexed2 -> indexedelem indexed2
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+stmt -> expr;
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+idlist2 -> empty
+idlist -> ID idlist2
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function ID(idlist) block
+primary -> (funcdef)
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			tablecreate			_t0									
+2:			tablecreate			_t1									
+3:			tablesetelem			_t1			0			1			
+4:			tablesetelem			_t1			1			2			
+5:			tablesetelem			_t1			2			3			
+6:			tablecreate			_t2									
+7:			tablecreate			_t3									
+8:			tablesetelem			_t3			0			"hello"			
+9:			tablesetelem			_t3			1			"lol"			
+10:			tablecreate			_t4									
+11:			tablecreate			_t5									
+12:			tablesetelem			_t5			0			'false'			
+13:			tablesetelem			_t5			1			'true'			
+14:			tablesetelem			_t5			2			_t2			
+15:			tablesetelem			_t5			3			5			
+16:			tablesetelem			_t5			4			_t3			
+17:			tablesetelem			_t5			5			_t4			
+18:			funcstart			$0									
+19:			tablecreate			_t6									
+20:			funcend				$0									
+21:			tablecreate			_t7									
+22:			tablesetelem			_t7			0			1			
+23:			tablesetelem			_t7			1			2			
+24:			tablesetelem			_t7			2			3			
+25:			tablecreate			_t8									
+26:			tablesetelem			_t8			1			2			
+27:			tablesetelem			_t8			"bool"			'false'			
+28:			tablesetelem			_t8			5			print			
+29:			tablecreate			_t9									
+30:			tablesetelem			_t9			4			5			
+31:			tablesetelem			_t9			2			18			
+32:			tablesetelem			_t9			"lulz"			$0			
+33:			tablesetelem			_t9			"wot"			_t7			
+34:			tablesetelem			_t9			"wut"			_t8			
+35:			funcstart			four									
+36:			assign				four			4						
+37:			assign				_t10			4						
+38:			funcend				four									
+39:			tablecreate			_t11									
+40:			tablesetelem			_t11			4			four			
+41:			tablecreate			_t12									
+42:			tablesetelem			_t12			4			_t11			
+43:			tablecreate			_t13									
+44:			tablesetelem			_t13			4			_t12			
+45:			tablecreate			_t14									
+46:			tablesetelem			_t14			4			_t13			
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 1) (scope 0)
+"_t1" [global variable] (line 3) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 5) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"_t3" [global variable] (line 5) (scope 0)
+"_t4" [global variable] (line 5) (scope 0)
+"_t5" [global variable] (line 5) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"_t7" [global variable] (line 8) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"_t8" [global variable] (line 8) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"_t9" [global variable] (line 9) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"$0" [user function] (line 7) (scope 0)
+"_t11" [global variable] (line 11) (scope 0)
+"_t12" [global variable] (line 11) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"_t13" [global variable] (line 11) (scope 0)
+"_t14" [global variable] (line 11) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+"four" [user function] (line 11) (scope 0)
+
+----------      Scope #1      ----------
+"_t6" [local variable] (line 7) (scope 1)
+"_t10" [local variable] (line 11) (scope 1)
+"four" [formal argument] (line 11) (scope 1)

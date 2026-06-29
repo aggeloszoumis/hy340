@@ -1,0 +1,414 @@
+lvalue -> ID
+lvalue -> ID
+lvalue -> ID
+lvalue -> ID
+lvalue -> ID
+lvalue -> ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+expr -> assignexpr
+expr -> assignexpr
+expr -> assignexpr
+expr -> assignexpr
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr < expr
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr > expr
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr < expr
+expr -> expr && expr
+expr -> expr || expr
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+term -> !expr
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr && expr
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr || expr
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+idlist -> empty
+const -> false
+primary -> const
+term -> primary
+expr -> term
+returnstmt -> return;
+stmt -> returnstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function(idlist) block
+const -> int
+primary -> const
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+call -> (funcdef)(elist)
+primary -> call
+term -> primary
+expr -> term
+expr -> expr && expr
+idlist -> empty
+const -> true
+primary -> const
+term -> primary
+expr -> term
+returnstmt -> return;
+stmt -> returnstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function(idlist) block
+primary -> (funcdef)
+term -> primary
+expr -> term
+expr -> expr || expr
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr || expr
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+term -> (expr)
+expr -> term
+expr -> expr || expr
+lvalue -> local ID
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> assignexpr
+elist2 -> empty
+elist -> expr elist2
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr < expr
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> expr && expr
+lvalue -> ID
+term -> ++lvalue
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt -> continue;
+lvalue -> ID
+term -> ++lvalue
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+forstmt -> for(elist; expr; elist) stmt
+stmt -> forstmt
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+term -> !expr
+expr -> term
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+term -> !expr
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+normcall -> (elist)
+callsuffix -> normcall
+call -> lvalue callsuffix
+primary -> call
+term -> primary
+expr -> term
+stmt -> expr;
+stmt -> break;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+block -> {stmt2}
+stmt -> block
+whilestmt -> while(expr) stmt
+stmt -> whilestmt
+ifstmt -> if(expr) stmt else stmt
+stmt -> ifstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			assign				f			1						
+2:			assign				_t0			1						
+3:			assign				e			_t0						
+4:			assign				_t1			_t0						
+5:			assign				d			_t1						
+6:			assign				_t2			_t1						
+7:			assign				c			_t2						
+8:			assign				_t3			_t2						
+9:			assign				b			_t3						
+10:			assign				_t4			_t3						
+11:			assign				a			_t4						
+12:			assign				_t5			_t4						
+13:			if_less							a			b			19
+14:			jump													15
+15:			if_greater						c			d			17
+16:			jump													21
+17:			if_less							e			f			19
+18:			jump													21
+19:			assign				_t10			'true'						
+20:			jump													22
+21:			assign				_t10			'false'						
+22:			assign				x			_t10						
+23:			assign				_t11			_t10						
+24:			if_eq							x			'true'			28
+25:			jump													26
+26:			if_eq							x			'true'			30
+27:			jump													28
+28:			if_eq							a			'true'			30
+29:			jump													32
+30:			assign				_t17			'true'						
+31:			jump													33
+32:			assign				_t17			'false'						
+33:			assign				y			_t17						
+34:			assign				_t18			_t17						
+35:			if_eq							x			'true'			37
+36:			jump													45
+37:			funcstart			$0									
+38:			ret				'false'						
+39:			funcend				$0									
+40:			param							2						
+41:			call							$0						
+42:			getretval			_t20									
+43:			if_eq							_t20			'true'			50
+44:			jump													45
+45:			funcstart			$1									
+46:			ret				'true'						
+47:			funcend				$1									
+48:			if_eq							$1			'true'			50
+49:			jump													52
+50:			assign				_t24			'true'						
+51:			jump													53
+52:			assign				_t24			'false'						
+53:			assign				x			_t24						
+54:			assign				_t25			_t24						
+55:			if_eq							a			'true'			63
+56:			jump													57
+57:			if_eq							b			'true'			63
+58:			jump													59
+59:			assign				y			x						
+60:			assign				_t29			x						
+61:			if_eq							_t29			'true'			63
+62:			jump													83
+63:			assign				i			0						
+64:			assign				_t32			0						
+65:			if_less							i			5			67
+66:			jump													79
+67:			if_eq							a			'true'			72
+68:			jump													79
+69:			add				i			i			1			
+70:			assign				_t36			i						
+71:			jump													65
+72:			param							i						
+73:			call							print						
+74:			getretval			_t37									
+75:			jump													69
+76:			add				i			i			1			
+77:			assign				_t38			i						
+78:			jump													69
+79:			param							y						
+80:			call							print						
+81:			getretval			_t39									
+82:			jump													95
+83:			if_eq							y			'true'			95
+84:			jump													85
+85:			if_eq							y			'true'			89
+86:			jump													87
+87:			assign				_t43			'true'						
+88:			jump													90
+89:			assign				_t43			'false'						
+90:			param							_t43						
+91:			call							print						
+92:			getretval			_t44									
+93:			jump													95
+94:			jump													83
+
+----------      Scope #0      ----------
+"a" [global variable] (line 1) (scope 0)
+"b" [global variable] (line 1) (scope 0)
+"argument" [library function] (line 0) (scope 0)
+"c" [global variable] (line 1) (scope 0)
+"_t0" [global variable] (line 1) (scope 0)
+"d" [global variable] (line 1) (scope 0)
+"_t1" [global variable] (line 1) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"e" [global variable] (line 1) (scope 0)
+"_t2" [global variable] (line 1) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"f" [global variable] (line 1) (scope 0)
+"_t3" [global variable] (line 1) (scope 0)
+"_t4" [global variable] (line 1) (scope 0)
+"_t5" [global variable] (line 1) (scope 0)
+"_t6" [global variable] (line 3) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"_t7" [global variable] (line 3) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"_t8" [global variable] (line 3) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"_t9" [global variable] (line 3) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"_t10" [global variable] (line 3) (scope 0)
+"$0" [user function] (line 8) (scope 0)
+"_t11" [global variable] (line 3) (scope 0)
+"_t20" [global variable] (line 8) (scope 0)
+"$1" [user function] (line 8) (scope 0)
+"_t12" [global variable] (line 5) (scope 0)
+"_t21" [global variable] (line 8) (scope 0)
+"_t30" [global variable] (line 10) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"_t13" [global variable] (line 5) (scope 0)
+"_t22" [global variable] (line 8) (scope 0)
+"_t31" [global variable] (line 10) (scope 0)
+"_t40" [global variable] (line 19) (scope 0)
+"x" [global variable] (line 3) (scope 0)
+"_t14" [global variable] (line 5) (scope 0)
+"_t23" [global variable] (line 8) (scope 0)
+"_t41" [global variable] (line 19) (scope 0)
+"y" [global variable] (line 5) (scope 0)
+"_t15" [global variable] (line 5) (scope 0)
+"_t24" [global variable] (line 8) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+"_t16" [global variable] (line 5) (scope 0)
+"_t25" [global variable] (line 8) (scope 0)
+"_t17" [global variable] (line 5) (scope 0)
+"_t26" [global variable] (line 10) (scope 0)
+"_t18" [global variable] (line 5) (scope 0)
+"_t27" [global variable] (line 10) (scope 0)
+"_t19" [global variable] (line 8) (scope 0)
+"_t28" [global variable] (line 10) (scope 0)
+"_t29" [global variable] (line 10) (scope 0)
+
+----------      Scope #1      ----------
+"i" [local variable] (line 11) (scope 1)
+"_t32" [local variable] (line 11) (scope 1)
+"_t33" [local variable] (line 11) (scope 1)
+"_t42" [local variable] (line 20) (scope 1)
+"_t34" [local variable] (line 11) (scope 1)
+"_t43" [local variable] (line 20) (scope 1)
+"_t35" [local variable] (line 11) (scope 1)
+"_t44" [local variable] (line 20) (scope 1)
+"_t36" [local variable] (line 11) (scope 1)
+"_t39" [local variable] (line 16) (scope 1)
+
+----------      Scope #2      ----------
+"_t37" [local variable] (line 12) (scope 2)
+"_t38" [local variable] (line 14) (scope 2)

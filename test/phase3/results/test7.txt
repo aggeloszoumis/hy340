@@ -1,0 +1,123 @@
+lvalue -> ID
+idlist2 -> empty
+idlist -> ID idlist2
+const -> string
+primary -> const
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+returnstmt -> return;
+stmt -> returnstmt
+stmt2 -> empty
+stmt2 -> stmt stmt2
+block -> {stmt2}
+funcdef -> function(idlist) block
+const -> int
+primary -> const
+term -> primary
+expr -> term
+elist2 -> empty
+elist -> expr elist2
+call -> (funcdef)(elist)
+member -> call.ID
+lvalue -> member
+primary -> lvalue
+term -> primary
+expr -> term
+term -> -expr
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr + expr
+term -> (expr)
+expr -> term
+const -> false
+primary -> const
+term -> primary
+expr -> term
+term -> !expr
+expr -> term
+expr -> expr && expr
+const -> int
+primary -> const
+term -> primary
+expr -> term
+const -> int
+primary -> const
+term -> primary
+expr -> term
+expr -> expr >= expr
+expr -> expr || expr
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			funcstart			$0									
+2:			tablecreate			_t0									
+3:			tablesetelem			_t0			"x"			x			
+4:			ret				_t0						
+5:			funcend				$0									
+6:			param							2						
+7:			call							$0						
+8:			getretval			_t1									
+9:			tablegetelem			_t2			_t1			"x"			
+10:			uminus				_t3			_t2						
+11:			add				_t4			_t3			2			
+12:			if_eq							_t4			'true'			14
+13:			jump													15
+14:			jump													17
+15:			if_greatereq						2			2			17
+16:			jump													19
+17:			assign				_t10			'true'						
+18:			jump													20
+19:			assign				_t10			'false'						
+20:			assign				x			_t10						
+21:			assign				_t11			_t10						
+
+----------      Scope #0      ----------
+"argument" [library function] (line 0) (scope 0)
+"_t1" [global variable] (line 4) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 4) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"_t3" [global variable] (line 4) (scope 0)
+"_t4" [global variable] (line 5) (scope 0)
+"_t5" [global variable] (line 5) (scope 0)
+"_t6" [global variable] (line 5) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"_t7" [global variable] (line 5) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"_t8" [global variable] (line 5) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"_t9" [global variable] (line 5) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"$0" [user function] (line 2) (scope 0)
+"_t10" [global variable] (line 5) (scope 0)
+"_t11" [global variable] (line 5) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 1) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
+
+----------      Scope #1      ----------
+"_t0" [local variable] (line 3) (scope 1)
+"x" [formal argument] (line 2) (scope 1)

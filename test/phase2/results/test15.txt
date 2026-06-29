@@ -1,0 +1,161 @@
+lvalue -> ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+member -> lvalue.ID
+lvalue -> member
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed2 -> indexedelem indexed2
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+member -> lvalue[expr]
+lvalue -> member
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+lvalue -> ID
+const -> string
+primary -> const
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+const -> string
+primary -> const
+term -> primary
+expr -> term
+lvalue -> ID
+primary -> lvalue
+term -> primary
+expr -> term
+indexedelem -> {expr : expr}
+indexe2 -> empty
+indexed2 -> indexedelem indexed2
+indexed -> indexedelem indexed2
+objectdef -> [elist]
+primary -> objectdef
+term -> primary
+expr -> term
+expr -> assignexpr
+stmt -> expr;
+stmt2 -> empty
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+stmt2 -> stmt stmt2
+program -> stmt2
+
+quad#			opcode				result			arg1			arg2			label
+-------------------------------------------------------------------------------------------------------------------------------------
+0:			jump													1
+1:			tablesetelem			t			"x"			a			
+2:			assign				_t0			a						
+3:			tablesetelem			t			"x"			a			
+4:			assign				_t1			a						
+5:			tablecreate			_t2									
+6:			tablesetelem			_t2			x			a			
+7:			tablesetelem			_t2			y			b			
+8:			assign				t			_t2						
+9:			assign				_t3			_t2						
+10:			tablesetelem			t			"x"			a			
+11:			assign				_t4			a						
+12:			tablesetelem			t			"y"			b			
+13:			assign				_t5			b						
+14:			tablecreate			_t6									
+15:			tablesetelem			_t6			"x"			a			
+16:			tablesetelem			_t6			"y"			b			
+17:			assign				t			_t6						
+18:			assign				_t7			_t6						
+
+----------      Scope #0      ----------
+"a" [global variable] (line 3) (scope 0)
+"b" [global variable] (line 7) (scope 0)
+"argument" [library function] (line 0) (scope 0)
+"_t0" [global variable] (line 3) (scope 0)
+"_t1" [global variable] (line 4) (scope 0)
+"cos" [library function] (line 0) (scope 0)
+"_t2" [global variable] (line 7) (scope 0)
+"objecttotalmembers" [library function] (line 0) (scope 0)
+"_t3" [global variable] (line 7) (scope 0)
+"_t4" [global variable] (line 8) (scope 0)
+"_t5" [global variable] (line 9) (scope 0)
+"_t6" [global variable] (line 10) (scope 0)
+"sqrt" [library function] (line 0) (scope 0)
+"sin" [library function] (line 0) (scope 0)
+"_t7" [global variable] (line 10) (scope 0)
+"objectmemberkeys" [library function] (line 0) (scope 0)
+"strtonum" [library function] (line 0) (scope 0)
+"print" [library function] (line 0) (scope 0)
+"input" [library function] (line 0) (scope 0)
+"objectcopy" [library function] (line 0) (scope 0)
+"t" [global variable] (line 3) (scope 0)
+"typeof" [library function] (line 0) (scope 0)
+"x" [global variable] (line 7) (scope 0)
+"y" [global variable] (line 7) (scope 0)
+"totalarguments" [library function] (line 0) (scope 0)
